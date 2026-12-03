@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+
+:root {
+  --primary: #1f4e79;
+  --primary-dark: #163a5a;
+  --bg: #f5f7fa;
+  --text: #1a1a1a;
+  --muted: #4a5560;
+  --border: #9aa5b1;
+  --ok: #1b6e3c;      --ok-bg: #e3f4ea;
+  --bad: #a61b1b;     --bad-bg: #fbe5e5;
+  --wait: #7a4b00;    --wait-bg: #fff1d6;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body {
+  margin: 0;
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #ffb703;
+  outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+.topbar {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.topbar a { color: #fff; text-decoration: none; }
+.layout { display: flex; min-height: calc(100vh - 4rem); }
+.sidebar {
+  width: 230px;
+  background: #fff;
+  border-right: 2px solid var(--border);
+  padding: 1rem;
+}
+.sidebar a {
+  display: block;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+}
+.sidebar a:hover { background: #e8eef5; }
+.sidebar a.active { background: var(--primary); color: #fff; }
+main { flex: 1; padding: 2rem; max-width: 1000px; }
+
+h1 { font-size: 2rem; margin: 0 0 1.2rem; color: var(--primary-dark); }
+h2 { font-size: 1.4rem; margin: 1.8rem 0 0.8rem; }
+
+/* ---------- Cards and stats ---------- */
+.card {
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary); }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 0.8rem; text-align: left; border-bottom: 2px solid #d5dbe1; }
+th { background: #e8eef5; }
+
+/* ---------- Status badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.badge.wait { background: var(--wait-bg); color: var(--wait); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  min-height: 48px;
+  padding: 0.7rem 1.4rem;
+  font: inherit;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 2px solid var(--primary);
+  background: #fff;
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+.btn:hover { background: #e8eef5; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-danger { border-color: var(--bad); color: var(--bad); }
+.btn-block { display: block; width: 100%; }
+.actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: 1.2rem; }
+label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+input, select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+}
+textarea { min-height: 120px; }
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+.form-card { max-width: 600px; }
+.search-row { display: flex; gap: 0.8rem; margin-bottom: 1rem; }
+.search-row input { flex: 1; }
+.error-msg { color: var(--bad); font-weight: 700; }
+
+/* ---------- Home and login ---------- */
+.hero { text-align: center; padding: 4rem 1.5rem; max-width: 700px; margin: 0 auto; }
+.hero h1 { font-size: 2.8rem; }
+.hero p { font-size: 1.3rem; color: var(--muted); margin-bottom: 2rem; }
+.login-box { max-width: 420px; margin: 3rem auto; padding: 0 1rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .layout { flex-direction: column; }
+  .sidebar {
+    width: auto;
+    border-right: 0;
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.6rem;
+  }
+  .sidebar a { white-space: nowrap; margin: 0; }
+  main { padding: 1rem; }
+  h1 { font-size: 1.6rem; }
+  .hero h1 { font-size: 2.2rem; }
+  .search-row { flex-direction: column; }
+}
