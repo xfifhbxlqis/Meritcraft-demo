@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status Permohonan | MeritCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+    <header class="head">
+        <div>
+            <h1>MERITCRAFT: SK LONDAH</h1>
+            <p id="today"></p>
+        </div>
+
+        <div class="user">
+            <span id="teacher">Teacher</span>
+            <b>Teacher</b>
+        </div>
+
+        <nav></nav>
+    </header>
+
+    <main>
+        <h2>Status Permohonan Merit</h2>
+        <p class="muted">
+            Semak status permohonan merit yang telah dihantar.
+        </p>
+
+        <section class="card">
+            <h3>Ringkasan Permohonan</h3>
+
+            <div class="formgrid">
+                <div class="notice">
+                    <h2>03</h2>
+                    <p>Jumlah Permohonan</p>
+                </div>
+
+                <div class="notice">
+                    <h2>01</h2>
+                    <p>Menunggu</p>
+                </div>
+
+                <div class="notice">
+                    <h2>01</h2>
+                    <p>Diluluskan</p>
+                </div>
+
+                <div class="notice">
+                    <h2>01</h2>
+                    <p>Ditolak</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Senarai Permohonan</h3>
+
+            <div class="tools">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari nama murid atau aktiviti..."
+                    onkeyup="searchSubmissions()"
+                >
+            </div>
+
+            <div class="tablewrap">
+                <table id="submissionTable">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Murid</th>
+                            <th>Kelas</th>
+                            <th>Aktiviti</th>
+                            <th>Tarikh</th>
+                            <th>Mata Merit</th>
+                            <th>Status</th>
+                            <th>Catatan Admin</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Daniel Hakim</td>
+                            <td>5 Cemerlang</td>
+                            <td>Kelab Sains</td>
+                            <td>14/06/2026</td>
+                            <td>5</td>
+                            <td><span class="pill">Menunggu</span></td>
+                            <td>Menunggu semakan Admin</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Aisyah Ahmad</td>
+                            <td>6 Bestari</td>
+                            <td>Bola Jaring</td>
+                            <td>12/06/2026</td>
+                            <td>10</td>
+                            <td><span class="pill">Diluluskan</span></td>
+                            <td>Permohonan diluluskan</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Adam Firdaus</td>
+                            <td>5 Bestari</td>
+                            <td>Pertandingan Pidato</td>
+                            <td>10/06/2026</td>
+                            <td>6</td>
+                            <td><span class="pill rejected">Ditolak</span></td>
+                            <td>Bukti aktiviti tidak lengkap</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section><br><br>
+
+        <div class="notice">
+            <strong>Nota:</strong>
+            Status permohonan akan dikemas kini selepas School Admin
+            membuat semakan dan keputusan.
+        </div>
+
+    </main>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+function searchSubmissions() {
+    const input = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const rows = document.querySelectorAll(
+        "#submissionTable tbody tr"
+    );
+
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+
+        row.style.display = text.includes(input) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

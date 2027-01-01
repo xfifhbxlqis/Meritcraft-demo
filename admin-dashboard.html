@@ -1,0 +1,148 @@
+
+<!doctype html>
+<html lang="ms">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard Admin | MeritCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="wrapper">
+
+    <header>
+        <h1>MERITCRAFT: SK LONDAH</h1>
+        <p class="date" id="today"></p>
+        <nav></nav>
+        <p class="user">Log masuk sebagai <b id="teacher">School Admin</b></p>
+    </header>
+
+    <main>
+
+        <div class="head">
+            <div>
+                <h1>Papan Pemuka Admin</h1>
+                <p class="muted">
+                    Urus maklumat murid, aktiviti, permohonan merit dan laporan sekolah.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid stats">
+
+            <div class="card stat">
+                Jumlah murid
+                <strong>428</strong>
+                <small>Rekod murid</small>
+            </div>
+
+            <div class="card stat">
+                Guru aktif
+                <strong>32</strong>
+                <small>Akaun berdaftar</small>
+            </div>
+
+            <div class="card stat">
+                Aktiviti
+                <strong>18</strong>
+                <small>Aktiviti tersedia</small>
+            </div>
+
+            <div class="card stat">
+                Rekod merit diluluskan
+                <strong>316</strong>
+                <small>Rekod terkumpul</small>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+            <h2>Ringkasan Merit</h2>
+            <p class="muted">Contoh paparan ringkasan permohonan merit sekolah.</p>
+
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status Permohonan</th>
+                            <th>Jumlah</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Menunggu semakan</td>
+                            <td>12</td>
+                        </tr>
+
+                        <tr>
+                            <td>Diluluskan</td>
+                            <td>316</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ditolak</td>
+                            <td>8</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <div class="card">
+            <h2>Permohonan Terkini</h2>
+            <p class="muted">Permohonan merit yang memerlukan perhatian Admin.</p>
+
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama murid</th>
+                            <th>Aktiviti</th>
+                            <th>Mata</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Daniel Hakim</td>
+                            <td>Kelab Sains</td>
+                            <td>5</td>
+                            <td><span class="pill wait">Menunggu</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Adam Firdaus</td>
+                            <td>Pidato</td>
+                            <td>6</td>
+                            <td><span class="pill wait">Menunggu</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Aisyah Ahmad</td>
+                            <td>Bola Jaring</td>
+                            <td>10</td>
+                            <td><span class="pill ok">Diluluskan</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MeritCraft, SK Londah</p>
+    </footer>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

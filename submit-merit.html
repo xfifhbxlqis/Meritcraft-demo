@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ms">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Hantar Merit | MeritCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <header>
+        <h1>MERITCRAFT: SK LONDAH</h1>
+        <p class="date" id="today"></p>
+        <nav></nav>
+        <p class="user">
+            Log masuk sebagai <b id="teacher">Guru</b>
+        </p>
+    </header>
+
+    <main>
+
+        <div class="head">
+            <div>
+                <h1>Hantar Merit Murid</h1>
+                <p class="muted">
+                    Rekod penyertaan dan pencapaian murid dalam aktiviti kokurikulum.
+                </p>
+            </div>
+        </div>
+
+        <p class="notice">
+            Lengkapkan maklumat permohonan dengan betul. Permohonan akan dihantar
+            kepada School Admin untuk semakan dan kelulusan.
+        </p>
+
+
+        <div class="card">
+
+            <h2>Borang Permohonan Merit</h2>
+
+            <form class="formgrid" id="meritForm">
+
+                <div class="field">
+                    <label for="student">Nama murid</label>
+
+                    <select id="student" required>
+                        <option value="">Pilih murid</option>
+                        <option value="Aisyah Ahmad">Aisyah Ahmad</option>
+                        <option value="Daniel Hakim">Daniel Hakim</option>
+                        <option value="Nur Iman">Nur Iman</option>
+                        <option value="Adam Firdaus">Adam Firdaus</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label for="studentClass">Kelas</label>
+
+                    <select id="studentClass" required>
+                        <option value="">Pilih kelas</option>
+                        <option>4 Bestari</option>
+                        <option>5 Bestari</option>
+                        <option>5 Cemerlang</option>
+                        <option>6 Bestari</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label for="unit">Kategori kokurikulum</label>
+
+                    <select id="unit" required>
+                        <option value="">Pilih kategori</option>
+                        <option>Kelab dan Persatuan</option>
+                        <option>Pasukan Badan Beruniform</option>
+                        <option>Sukan dan Permainan</option>
+                        <option>Ekstra Kurikulum</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label for="activity">Nama aktiviti</label>
+
+                    <input
+                        type="text"
+                        id="activity"
+                        placeholder="Contoh: Pertandingan Kelab Sains"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="date">Tarikh aktiviti</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="position">Jawatan / Peranan</label>
+
+                    <input
+                        type="text"
+                        id="position"
+                        placeholder="Contoh: Peserta, AJK atau Ketua"
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="achievement">Pencapaian</label>
+
+                    <select id="achievement">
+                        <option value="">Pilih pencapaian</option>
+                        <option>Penyertaan</option>
+                        <option>Tempat Pertama</option>
+                        <option>Tempat Kedua</option>
+                        <option>Tempat Ketiga</option>
+                        <option>Anugerah Khas</option>
+                        <option>Tiada pencapaian khusus</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label for="level">Peringkat aktiviti</label>
+
+                    <select id="level">
+                        <option value="">Pilih peringkat</option>
+                        <option>Sekolah</option>
+                        <option>Daerah / Zon</option>
+                        <option>Negeri</option>
+                        <option>Kebangsaan</option>
+                        <option>Antarabangsa</option>
+                    </select>
+                </div>
+
+
+                <div class="field">
+                    <label for="points">Mata merit dipohon</label>
+
+                    <input
+                        type="number"
+                        id="points"
+                        min="0"
+                        required
+                        placeholder="Masukkan mata merit"
+                    >
+                </div>
+
+
+                <div class="field full">
+                    <label for="remarks">Catatan / Keterangan</label>
+
+                    <textarea
+                        id="remarks"
+                        placeholder="Masukkan maklumat tambahan tentang penyertaan murid."
+                    ></textarea>
+                </div>
+
+
+                <div class="field full">
+                    <label for="evidence">Bukti penyertaan (pilihan)</label>
+
+                    <input
+                        type="file"
+                        id="evidence"
+                        accept="image/*,.pdf"
+                    >
+
+                    <small class="muted">
+                        Contoh: Sijil penyertaan, gambar aktiviti atau dokumen berkaitan.
+                    </small>
+                </div>
+
+
+                <div class="field full">
+
+                    <button type="submit" class="btn">
+                        Hantar untuk semakan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>&copy; 2026 MeritCraft, SK Londah</p>
+    </footer>
+
+</div>
+
+
+<script src="assets/js/app.js"></script>
+
+<script>
+
+
+//submit merit form
+document.getElementById('meritForm').addEventListener(
+    'submit',
+    function(event) {
+
+        event.preventDefault();
+
+        const student = document.getElementById('student').value;
+        const studentClass = document.getElementById('studentClass').value;
+        const unit = document.getElementById('unit').value;
+        const activity = document.getElementById('activity').value.trim();
+        const date = document.getElementById('date').value;
+        const points = document.getElementById('points').value;
+
+        if (!student || !studentClass || !unit ||
+            !activity || !date || points === '') {
+
+            alert('Sila lengkapkan maklumat yang diperlukan.');
+            return;
+
+        }
+
+        const confirmation = confirm(
+            'Adakah anda pasti mahu menghantar permohonan merit ini?'
+        );
+
+        if (!confirmation) {
+            return;
+        }
+
+        alert(
+            'Permohonan merit berjaya dihantar!\n\n' +
+            'Murid: ' + student + '\n' +
+            'Kelas: ' + studentClass + '\n' +
+            'Aktiviti: ' + activity + '\n' +
+            'Mata dipohon: ' + points + '\n\n' +
+            'Status: Menunggu semakan School Admin.'
+        );
+
+        this.reset();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

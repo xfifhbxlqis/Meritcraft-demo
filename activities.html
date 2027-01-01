@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ms">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Aktiviti Kokurikulum | MeritCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <header>
+        <h1>MERITCRAFT: SK LONDAH</h1>
+        <p class="date" id="today"></p>
+
+        <nav></nav>
+
+        <p class="user">
+            Log masuk sebagai <b id="teacher">Pentadbir Sekolah</b>
+        </p>
+    </header>
+
+
+    <main>
+
+        <div class="head">
+            <div>
+                <h1>Aktiviti Kokurikulum</h1>
+                <p class="muted">Urus dan rekod aktiviti sekolah.</p>
+            </div>
+        </div>
+
+
+        <!-- act lists -->
+        <div class="card">
+
+            <div class="tools">
+                <input
+                    type="text"
+                    id="searchActivity"
+                    placeholder="Cari aktiviti..."
+                    oninput="searchActivities()"
+                >
+                <button type="button" class="btn alt"
+                    onclick="searchActivities()">
+                    Tapis
+                </button>
+            </div>
+
+
+            <div class="tablewrap">
+
+                <table id="activityTable">
+
+                    <thead>
+                        <tr>
+                            <th>Aktiviti</th>
+                            <th>Kategori</th>
+                            <th>Tarikh</th>
+                            <th>Penyelaras</th>
+                            <th>Tindakan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityList">
+
+                        <tr>
+                            <td>Latihan Bola Jaring</td>
+                            <td>Sukan dan Permainan</td>
+                            <td>12/06/2026</td>
+                            <td>Guru A</td>
+                            <td>
+                                <button class="btn small"
+                                    onclick="editActivity(this)">
+                                    Edit
+                                </button>
+
+                                <button class="btn alt small"
+                                    onclick="deleteActivity(this)">
+                                    Buang
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Kelab Sains</td>
+                            <td>Kelab dan Persatuan</td>
+                            <td>14/06/2026</td>
+                            <td>Guru B</td>
+                            <td>
+                                <button class="btn small"
+                                    onclick="editActivity(this)">
+                                    Edit
+                                </button>
+
+                                <button class="btn alt small"
+                                    onclick="deleteActivity(this)">
+                                    Buang
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Perkhemahan</td>
+                            <td>Unit Beruniform</td>
+                            <td>20/06/2026</td>
+                            <td>Guru A</td>
+                            <td>
+                                <button class="btn small"
+                                    onclick="editActivity(this)">
+                                    Edit
+                                </button>
+
+                                <button class="btn alt small"
+                                    onclick="deleteActivity(this)">
+                                    Buang
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+
+        <!-- act form -->
+        <div class="card">
+
+            <h2 id="formTitle">Tambah aktiviti</h2>
+
+            <form class="formgrid" id="activityForm"
+                onsubmit="saveActivity(event)">
+
+                <div class="field full">
+                    <label>Nama aktiviti</label>
+                    <input type="text" id="activityName" required>
+                </div>
+
+
+                <div class="field full">
+                    <label>Kategori</label>
+
+                    <select id="activityCategory" required>
+                        <option value="Kelab dan Persatuan">
+                            Kelab dan Persatuan
+                        </option>
+
+                        <option value="Unit Beruniform">
+                            Unit Beruniform
+                        </option>
+
+                        <option value="Sukan dan Permainan">
+                            Sukan dan Permainan
+                        </option>
+                    </select>
+                </div>
+
+
+                <div class="field full">
+                    <label>Tarikh</label>
+                    <input type="date" id="activityDate" required>
+                </div>
+
+
+                <div class="field full">
+                    <label>Penyelaras</label>
+                    <input type="text" id="activityCoordinator" required>
+                </div>
+
+
+                <div class="field full">
+
+                    <button type="submit" class="btn" id="saveButton">
+                        Simpan aktiviti
+                    </button>
+
+                    <button type="button" class="btn alt"
+                        id="cancelButton"
+                        onclick="cancelEdit()"
+                        style="display:none;">
+                        Batal
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        <p>&copy; 2026 MeritCraft, SK Londah</p>
+    </footer>
+
+</div>
+
+
+<script src="assets/js/app.js"></script>
+
+<script>
+
+// keep track of edits
+let editingRow = null;
+
+
+// add or update activity
+function saveActivity(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById('activityName').value.trim();
+    const category = document.getElementById('activityCategory').value;
+    const dateValue = document.getElementById('activityDate').value;
+    const coordinator = document.getElementById('activityCoordinator').value.trim();
+
+    if (!name || !dateValue || !coordinator) {
+        alert('Sila lengkapkan semua maklumat.');
+        return;
+    }
+
+    // date
+    const parts = dateValue.split('-');
+    const formattedDate = parts[2] + '/' + parts[1] + '/' + parts[0];
+
+
+    // upadte existing act
+    if (editingRow) {
+
+        editingRow.cells[0].textContent = name;
+        editingRow.cells[1].textContent = category;
+        editingRow.cells[2].textContent = formattedDate;
+        editingRow.cells[3].textContent = coordinator;
+
+        alert('Maklumat aktiviti berjaya dikemas kini.');
+
+    }
+
+    // add new act
+    else {
+
+        const table = document.getElementById('activityList');
+        const newRow = table.insertRow();
+
+        newRow.insertCell(0).textContent = name;
+        newRow.insertCell(1).textContent = category;
+        newRow.insertCell(2).textContent = formattedDate;
+        newRow.insertCell(3).textContent = coordinator;
+
+        const actionCell = newRow.insertCell(4);
+
+        const editButton = document.createElement('button');
+        editButton.textContent = 'Edit';
+        editButton.className = 'btn small';
+        editButton.onclick = function() {
+            editActivity(editButton);
+        };
+
+        const deleteButton = document.createElement('button');
+        deleteButton.textContent = 'Buang';
+        deleteButton.className = 'btn alt small';
+        deleteButton.onclick = function() {
+            deleteActivity(deleteButton);
+        };
+
+        actionCell.appendChild(editButton);
+        actionCell.appendChild(document.createTextNode(' '));
+        actionCell.appendChild(deleteButton);
+
+        alert('Aktiviti berjaya ditambah.');
+
+    }
+
+    cancelEdit();
+    searchActivities();
+
+}
+
+
+// edit act
+function editActivity(button) {
+
+    editingRow = button.closest('tr');
+
+    document.getElementById('activityName').value =
+        editingRow.cells[0].textContent;
+
+    document.getElementById('activityCategory').value =
+        editingRow.cells[1].textContent;
+
+    const dateParts = editingRow.cells[2].textContent.split('/');
+
+    document.getElementById('activityDate').value =
+        dateParts[2] + '-' + dateParts[1] + '-' + dateParts[0];
+
+    document.getElementById('activityCoordinator').value =
+        editingRow.cells[3].textContent;
+
+    document.getElementById('formTitle').textContent = 'Edit aktiviti';
+
+    document.getElementById('saveButton').textContent =
+        'Simpan perubahan';
+
+    document.getElementById('cancelButton').style.display =
+        'inline-block';
+
+    document.getElementById('activityForm').scrollIntoView({
+        behavior: 'smooth'
+    });
+
+}
+
+
+// del act
+function deleteActivity(button) {
+
+    const row = button.closest('tr');
+    const activityName = row.cells[0].textContent;
+
+    const confirmation = confirm(
+        'Adakah anda pasti mahu membuang aktiviti "' +
+        activityName + '"?'
+    );
+
+    if (confirmation) {
+
+        if (editingRow === row) {
+            cancelEdit();
+        }
+
+        row.remove();
+
+        alert('Aktiviti berjaya dibuang.');
+
+    }
+
+}
+
+
+// cancel edit
+function cancelEdit() {
+
+    editingRow = null;
+
+    document.getElementById('activityForm').reset();
+
+    document.getElementById('formTitle').textContent =
+        'Tambah aktiviti';
+
+    document.getElementById('saveButton').textContent =
+        'Simpan aktiviti';
+
+    document.getElementById('cancelButton').style.display =
+        'none';
+
+}
+
+
+// search act
+function searchActivities() {
+
+    const query = document.getElementById('searchActivity')
+        .value.toLowerCase();
+
+    document.querySelectorAll('#activityList tr').forEach(row => {
+
+        row.style.display =
+            row.innerText.toLowerCase().includes(query) ? '' : 'none';
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
