@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ms">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Laporan | MeritCraft</title>
+        <link rel="stylesheet" href="assets/css/style.css">
+    </head>
+    <body>
+        <div id="wrapper">
+            <header>
+                <h1>MERITCRAFT: SK LONDAH</h1>
+                <p class="date" id="today"></p>
+                <nav>
+                    <a href="admin-dashboard.html">Dashboard</a>
+                    <a href="students.html">Murid</a>
+                    <a href="activities.html">Aktiviti</a>
+                    <a href="merit-records.html">Rekod Merit</a>
+                    <a href="users.html">Pengguna</a>
+                    <a href="reports.html" class="active">Laporan</a>
+                    <a href="login.html">Log Keluar</a>
+                </nav>
+                <p class="user">Log masuk sebagai <b id="who">Pentadbir Sekolah</b></p>
+            </header>
+            <main>
+                <div class="head">
+                    <div>
+                        <h1>Laporan Merit</h1>
+                        <p class="muted">Jana ringkasan rekod merit sekolah untuk murid yang sudah diluluskan.</p>
+                    </div>
+                </div>
+                <div class="grid stats">
+                    <div class="card stat">Rekod diluluskan<strong>316</strong></div>
+                    <div class="card stat">Jumlah mata<strong>2,480</strong></div>
+                    <div class="card stat">Jumlah murid<strong>428</strong></div>
+                    <div class="card stat">Tahun<strong>2026</strong></div>
+                </div>
+                <div class="card">
+                    <h2>Jana laporan</h2>
+                    <form class="formgrid" onsubmit="event.preventDefault();demo('Eksport belum disambungkan.')">
+                        <div class="field">
+                            <label>Jenis laporan</label>
+                            <select>
+                                <option>Ringkasan merit murid</option>
+                                <option>Rekod mengikut kelas</option>
+                                <option>Rekod aktiviti</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Tahun</label>
+                            <select>
+                                <option>2026</option>
+                                <option>2025</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Format</label>
+                            <select>
+                                <option>PDF</option>
+                                <option>Excel</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <button class="btn">Jana laporan</button>
+                        </div>
+                    </form>
+                </div>
+            </main>
+            <footer>
+                <p>&copy; 2026 MeritCraft, SK Londah</p>
+            </footer>
+        </div>
+        <script src="assets/js/app.js"></script>
+    </body>
+</html>

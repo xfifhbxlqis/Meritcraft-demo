@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="ms">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maklumat Murid | MeritCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .custom-modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .custom-modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+            box-sizing: border-box;
+        }
+
+        .popup-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #fff0d6;
+            color: #b87513;
+            font-size: 35px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-icon.success {
+            background: #d9f2df;
+            color: #216b36;
+        }
+
+        .popup-icon.danger {
+            background: #ffe1e1;
+            color: #b52d2d;
+        }
+
+        .custom-modal-box h2 {
+            color: #267653;
+            margin-bottom: 12px;
+        }
+
+        .custom-modal-box p {
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        .popup-actions {
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+            border: none;
+            padding: 8px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .view-button {
+            background: #287653;
+            color: white;
+        }
+
+        .edit-button {
+            background: #e0a12b;
+            color: white;
+        }
+
+        .delete-button {
+            background: #c0392b;
+            color: white;
+        }
+
+        .cancel-button {
+            background: #777777;
+            color: white;
+        }
+
+        .action-button:hover {
+            opacity: 0.85;
+        }
+
+        .details-list {
+            text-align: left;
+            line-height: 1.9;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div id="wrapper">
+
+    <header>
+        <h1>MERITCRAFT: SK LONDAH</h1>
+        <p class="date" id="today"></p>
+
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="students.html" class="active">Murid</a>
+            <a href="activities.html">Aktiviti</a>
+            <a href="merit-records.html">Rekod Merit</a>
+            <a href="users.html">Pengguna</a>
+            <a href="reports.html">Laporan</a>
+            <a href="login.html">Log Keluar</a>
+        </nav>
+
+        <p class="user">
+            Log masuk sebagai <b id="teacher">Pentadbir Sekolah</b>
+        </p>
+    </header>
+
+    <main>
+
+        <div class="head">
+            <div>
+                <h1>Maklumat Murid</h1>
+                <p class="muted">Lihat dan urus maklumat murid.</p>
+            </div>
+        </div>
+
+        <!-- student table -->
+        <div class="card">
+
+            <div class="tools">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari murid..."
+                    oninput="searchStudents()"
+                >
+            </div>
+
+            <div class="tablewrap">
+                <table id="studentTable">
+
+                    <thead>
+                        <tr>
+                            <th>ID Murid</th>
+                            <th>Nama</th>
+                            <th>Kelas</th>
+                            <th>Guru</th>
+                            <th>Tindakan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>STU001</td>
+                            <td>Aisyah Ahmad</td>
+                            <td>6 Bestari</td>
+                            <td>Guru A</td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <td>STU002</td>
+                            <td>Daniel Hakim</td>
+                            <td>5 Cemerlang</td>
+                            <td>Guru A</td>
+                            <td></td>
+                        </tr>
+
+                        <tr>
+                            <td>STU003</td>
+                            <td>Nur Iman</td>
+                            <td>6 Bestari</td>
+                            <td>Guru B</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+
+        <!-- add student form -->
+        <div class="card" id="addStudentCard">
+
+            <h2>Tambah murid</h2>
+
+            <form class="formgrid" id="studentForm">
+
+                <div class="field">
+                    <label>ID murid</label>
+                    <input
+                        type="text"
+                        id="studentID"
+                        placeholder="Contoh: STU004"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Nama penuh</label>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Masukkan nama murid"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Kelas</label>
+                    <input
+                        type="text"
+                        id="studentClass"
+                        placeholder="Contoh: 4 Bestari"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>Guru</label>
+                    <input
+                        type="text"
+                        id="studentTeacher"
+                        placeholder="Masukkan nama guru"
+                        required
+                    >
+                </div>
+
+                <div class="field full">
+                    <button type="submit" class="btn">
+                        Simpan
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MeritCraft, SK Londah</p>
+    </footer>
+
+</div>
+
+
+<!-- duplicate popup window -->
+<div id="duplicateModal" class="custom-modal">
+    <div class="custom-modal-box">
+
+        <div class="popup-icon">!</div>
+
+        <h2>Duplicate Student Detected!</h2>
+
+        <p id="duplicateMessage"></p>
+
+        <div class="popup-actions">
+            <button
+                type="button"
+                class="btn"
+                onclick="closeModal('duplicateModal')"
+            >
+                Semak Semula
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- success popup -->
+<div id="successModal" class="custom-modal">
+    <div class="custom-modal-box">
+
+        <div class="popup-icon success">✓</div>
+
+        <h2>Berjaya!</h2>
+
+        <p id="successMessage">
+            Maklumat murid berjaya disimpan.
+        </p>
+
+        <div class="popup-actions">
+            <button
+                type="button"
+                class="btn"
+                onclick="closeModal('successModal')"
+            >
+                OK
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- view student popup -->
+<div id="viewModal" class="custom-modal">
+    <div class="custom-modal-box">
+
+        <h2>Maklumat Murid</h2>
+
+        <div class="details-list">
+            <p><b>ID Murid:</b> <span id="viewID"></span></p>
+            <p><b>Nama:</b> <span id="viewName"></span></p>
+            <p><b>Kelas:</b> <span id="viewClass"></span></p>
+            <p><b>Guru:</b> <span id="viewTeacher"></span></p>
+        </div>
+
+        <div class="popup-actions">
+            <button
+                type="button"
+                class="btn"
+                onclick="closeModal('viewModal')"
+            >
+                Tutup
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- edit student popup -->
+<div id="editModal" class="custom-modal">
+    <div class="custom-modal-box">
+
+        <h2>Edit Maklumat Murid</h2>
+
+        <form id="editForm" class="formgrid">
+
+            <div class="field">
+                <label>ID Murid</label>
+                <input type="text" id="editID" required>
+            </div>
+
+            <div class="field">
+                <label>Nama Penuh</label>
+                <input type="text" id="editName" required>
+            </div>
+
+            <div class="field">
+                <label>Kelas</label>
+                <input type="text" id="editClass" required>
+            </div>
+
+            <div class="field">
+                <label>Guru</label>
+                <input type="text" id="editTeacher" required>
+            </div>
+
+            <div class="popup-actions">
+                <button
+                    type="button"
+                    class="action-button cancel-button"
+                    onclick="closeModal('editModal')"
+                >
+                    Batal
+                </button>
+
+                <button type="submit" class="btn">
+                    Simpan Perubahan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- delete confirmation popup -->
+<div id="deleteModal" class="custom-modal">
+    <div class="custom-modal-box">
+
+        <div class="popup-icon danger">!</div>
+
+        <h2>Padam Maklumat Murid?</h2>
+
+        <p id="deleteMessage">
+            Adakah anda pasti mahu memadam maklumat murid ini?
+        </p>
+
+        <div class="popup-actions">
+
+            <button
+                type="button"
+                class="action-button cancel-button"
+                onclick="closeModal('deleteModal')"
+            >
+                Batal
+            </button>
+
+            <button
+                type="button"
+                class="action-button delete-button"
+                onclick="confirmDelete()"
+            >
+                Ya, Padam
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+
+<script src="assets/js/app.js"></script>
+
+<script>
+
+//check user role
+const userRole = sessionStorage.getItem('role') || 'admin';
+const isTeacher = userRole === 'teacher';
+
+document.getElementById('teacher').textContent =
+    isTeacher ? 'Teacher' : 'School Admin';
+
+
+//check navi
+if (isTeacher) {
+
+    document.querySelector('nav').innerHTML = `
+        <a href="teacher-dashboard.html">Dashboard</a>
+        <a href="students.html" class="active">Murid</a>
+        <a href="submit-merit.html">Hantar Merit</a>
+        <a href="my-submissions.html">Status Permohonan</a>
+        <a href="merit-records.html">Rekod Merit</a>
+        <a href="reports.html">Laporan</a>
+        <a href="login.html">Log Keluar</a>
+    `;
+
+} else {
+
+    // admin only
+    document.getElementById('addStudentCard').style.display = 'none';
+
+}
+
+
+//selected student row for edit/delete
+let selectedStudentRow = null;
+
+
+// dislay action buttons
+function updateActionButtons() {
+
+    const rows = document.querySelectorAll(
+        '#studentTable tbody tr'
+    );
+
+    rows.forEach(function(row) {
+
+        const actionCell = row.cells[4];
+
+        actionCell.innerHTML = '';
+
+        // view button
+        const viewButton = document.createElement('button');
+
+        viewButton.type = 'button';
+        viewButton.textContent = 'Lihat';
+        viewButton.className = 'action-button view-button';
+
+        viewButton.onclick = function() {
+            viewStudent(row);
+        };
+
+        actionCell.appendChild(viewButton);
+
+
+        // teaher edit/delete buttons
+        if (isTeacher) {
+
+            // edit button
+            const editButton = document.createElement('button');
+
+            editButton.type = 'button';
+            editButton.textContent = 'Edit';
+            editButton.className = 'action-button edit-button';
+            editButton.style.marginLeft = '5px';
+
+            editButton.onclick = function() {
+                editStudent(row);
+            };
+
+            actionCell.appendChild(editButton);
+
+
+            // del button
+            const deleteButton = document.createElement('button');
+
+            deleteButton.type = 'button';
+            deleteButton.textContent = 'Padam';
+            deleteButton.className = 'action-button delete-button';
+            deleteButton.style.marginLeft = '5px';
+
+            deleteButton.onclick = function() {
+                openDeletePopup(row);
+            };
+
+            actionCell.appendChild(deleteButton);
+
+        }
+
+    });
+
+}
+
+
+// view student details
+function viewStudent(row) {
+
+    document.getElementById('viewID').textContent =
+        row.cells[0].textContent;
+
+    document.getElementById('viewName').textContent =
+        row.cells[1].textContent;
+
+    document.getElementById('viewClass').textContent =
+        row.cells[2].textContent;
+
+    document.getElementById('viewTeacher').textContent =
+        row.cells[3].textContent;
+
+    document.getElementById('viewModal').style.display = 'flex';
+
+}
+
+
+// open edit popup
+function editStudent(row) {
+
+    selectedStudentRow = row;
+
+    document.getElementById('editID').value =
+        row.cells[0].textContent;
+
+    document.getElementById('editName').value =
+        row.cells[1].textContent;
+
+    document.getElementById('editClass').value =
+        row.cells[2].textContent;
+
+    document.getElementById('editTeacher').value =
+        row.cells[3].textContent;
+
+    document.getElementById('editModal').style.display = 'flex';
+
+}
+
+
+// save edited student details
+document.getElementById('editForm').addEventListener(
+    'submit',
+    function(event) {
+
+        event.preventDefault();
+
+        if (!selectedStudentRow) {
+            return;
+        }
+
+        const newID =
+            document.getElementById('editID').value.trim();
+
+        const newName =
+            document.getElementById('editName').value.trim();
+
+        const newClass =
+            document.getElementById('editClass').value.trim();
+
+        const newTeacher =
+            document.getElementById('editTeacher').value.trim();
+
+        const rows = document.querySelectorAll(
+            '#studentTable tbody tr'
+        );
+
+        let duplicate = false;
+
+        rows.forEach(function(row) {
+
+            if (row !== selectedStudentRow) {
+
+                const existingID =
+                    row.cells[0].textContent.trim().toLowerCase();
+
+                if (existingID === newID.toLowerCase()) {
+                    duplicate = true;
+                }
+
+            }
+
+        });
+
+        if (duplicate) {
+
+            alert('ID murid telah digunakan. Sila masukkan ID yang lain.');
+            return;
+
+        }
+
+        selectedStudentRow.cells[0].textContent = newID;
+        selectedStudentRow.cells[1].textContent = newName;
+        selectedStudentRow.cells[2].textContent = newClass;
+        selectedStudentRow.cells[3].textContent = newTeacher;
+
+        selectedStudentRow = null;
+
+        closeModal('editModal');
+
+        document.getElementById('successMessage').textContent =
+            'Maklumat murid berjaya dikemaskini!';
+
+        document.getElementById('successModal').style.display = 'flex';
+
+    }
+);
+
+
+// open delete confirmation popup
+function openDeletePopup(row) {
+
+    selectedStudentRow = row;
+
+    const studentName = row.cells[1].textContent;
+
+    document.getElementById('deleteMessage').textContent =
+        'Adakah anda pasti mahu memadam maklumat ' +
+        studentName + '?';
+
+    document.getElementById('deleteModal').style.display = 'flex';
+
+}
+
+
+// confirm del
+function confirmDelete() {
+
+    if (selectedStudentRow) {
+
+        selectedStudentRow.remove();
+
+        selectedStudentRow = null;
+
+    }
+
+    closeModal('deleteModal');
+
+}
+
+
+// close popup
+function closeModal(modalID) {
+
+    document.getElementById(modalID).style.display = 'none';
+
+}
+
+
+// check duplicate
+document.getElementById('studentForm').addEventListener(
+    'submit',
+    function(event) {
+
+        event.preventDefault();
+
+        if (!isTeacher) {
+            return;
+        }
+
+        const studentID =
+            document.getElementById('studentID').value.trim();
+
+        const studentName =
+            document.getElementById('studentName').value.trim();
+
+        const studentClass =
+            document.getElementById('studentClass').value.trim();
+
+        const studentTeacher =
+            document.getElementById('studentTeacher').value.trim();
+
+        const rows = document.querySelectorAll(
+            '#studentTable tbody tr'
+        );
+
+        let duplicateMessage = '';
+
+        rows.forEach(function(row) {
+
+            const existingID =
+                row.cells[0].textContent.trim().toLowerCase();
+
+            const existingName =
+                row.cells[1].textContent.trim().toLowerCase();
+
+            const existingClass =
+                row.cells[2].textContent.trim().toLowerCase();
+
+            if (studentID.toLowerCase() === existingID) {
+
+                duplicateMessage =
+                    'ID murid ini telah didaftarkan. Sila semak maklumat murid sebelum meneruskan.';
+
+            } else if (
+                studentName.toLowerCase() === existingName &&
+                studentClass.toLowerCase() === existingClass &&
+                duplicateMessage === ''
+            ) {
+
+                duplicateMessage =
+                    'Nama dan kelas murid ini telah wujud dalam sistem. Sila semak semula maklumat murid.';
+
+            }
+
+        });
+
+
+        // SHOW DUPLICATE POPUP
+        if (duplicateMessage !== '') {
+
+            document.getElementById('duplicateMessage').textContent =
+                duplicateMessage;
+
+            document.getElementById('duplicateModal').style.display =
+                'flex';
+
+            return;
+
+        }
+
+
+        // add new student
+        const tableBody = document.querySelector(
+            '#studentTable tbody'
+        );
+
+        const newRow = tableBody.insertRow();
+
+        newRow.insertCell(0).textContent = studentID;
+        newRow.insertCell(1).textContent = studentName;
+        newRow.insertCell(2).textContent = studentClass;
+        newRow.insertCell(3).textContent = studentTeacher;
+        newRow.insertCell(4);
+
+        updateActionButtons();
+
+        document.getElementById('studentForm').reset();
+
+        document.getElementById('successMessage').textContent =
+            'Maklumat murid berjaya disimpan.';
+
+        document.getElementById('successModal').style.display = 'flex';
+
+    }
+);
+
+
+// search students
+function searchStudents() {
+
+    const searchValue = document.getElementById(
+        'searchInput'
+    ).value.toLowerCase();
+
+    const rows = document.querySelectorAll(
+        '#studentTable tbody tr'
+    );
+
+    rows.forEach(function(row) {
+
+        const rowText = row.textContent.toLowerCase();
+
+        row.style.display = rowText.includes(searchValue)
+            ? ''
+            : 'none';
+
+    });
+
+}
+
+
+// initialize action buttons
+updateActionButtons();
+
+</script>
+
+</body>
+</html>

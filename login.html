@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Masuk - MeritCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <header>
+        <h1>MERITCRAFT: SK LONDAH</h1>
+        <p class="date" id="today"></p>
+
+        <nav>
+            <a href="index.html">Halaman Utama</a>
+            <a href="login.html">Log Masuk</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="card">
+
+            <h1>Log Masuk</h1>
+            <p class="muted">Sila log masuk menggunakan akaun anda.</p>
+
+            <!-- error msg -->
+            <div id="errorMessage" class="notice" style="display:none;">
+                Maklumat log masuk tidak sah. Sila semak semula.
+            </div>
+
+            <form action="login.php" method="POST">
+
+                <div class="field">
+                    <label for="email">Alamat Emel</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        placeholder="nama@gmail.com"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="password">Kata Laluan</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        placeholder="Masukkan kata laluan"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="role">Log Masuk Sebagai</label>
+
+                    <select id="role" name="role" required>
+                        <option value="teacher">Guru</option>
+                        <option value="admin">Pentadbir Sekolah</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">
+                    Log Masuk
+                </button>
+
+            </form>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2027 MeritCraft, SK Londah</p>
+    </footer>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+    //login error message
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get('error');
+
+    if (error) {
+        const errorMessage = document.getElementById('errorMessage');
+
+        errorMessage.style.display = 'block';
+
+        if (error === 'empty') {
+            errorMessage.textContent =
+                'Sila isi alamat emel dan kata laluan.';
+        } else if (error === 'role') {
+            errorMessage.textContent =
+                'Sila pilih jenis akaun yang betul.';
+        } else {
+            errorMessage.textContent =
+                'Alamat emel atau kata laluan tidak sah.';
+        }
+    }
+</script>
+
+</body>
+</html>

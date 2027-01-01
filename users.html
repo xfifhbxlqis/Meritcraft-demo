@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengurusan Guru | MeritCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+    <header class="head">
+        <div>
+            <h1>MERITCRAFT: SK LONDAH</h1>
+            <p id="today"></p>
+        </div>
+
+        <div class="user">
+            <span id="teacher">Pentadbir Sekolah</span>
+            <b>Pentadbir Sekolah</b>
+        </div>
+
+        <nav></nav>
+    </header>
+
+    <main>
+        <h2>Pengurusan dan Pemantauan Guru</h2>
+        <p class="muted">
+            Lihat maklumat guru dan pantau aktiviti penghantaran
+            permohonan merit.
+        </p>
+
+        <!-- summary -->
+        <section class="card">
+            <h3>Ringkasan Guru</h3>
+
+            <div class="formgrid">
+                <div class="notice">
+                    <h2>32</h2>
+                    <p>Jumlah Guru</p>
+                </div>
+
+                <div class="notice">
+                    <h2>36</h2>
+                    <p>Jumlah Permohonan</p>
+                </div>
+
+                <div class="notice">
+                    <h2>24</h2>
+                    <p>Permohonan Diluluskan</p>
+                </div>
+
+                <div class="notice">
+                    <h2>08</h2>
+                    <p>Menunggu Semakan</p>
+                </div>
+            </div>
+        </section>
+
+        <!--teacher lists -->
+        <section class="card">
+            <h3>Senarai Guru</h3>
+
+            <div class="tools">
+                <input
+                    type="text"
+                    id="searchUser"
+                    placeholder="Cari ID atau nama guru..."
+                    onkeyup="searchUsers()"
+                >
+            </div>
+
+            <div class="tablewrap">
+                <table id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>ID Guru</th>
+                            <th>Nama Guru</th>
+                            <th>Jumlah Permohonan</th>
+                            <th>Diluluskan</th>
+                            <th>Menunggu</th>
+                            <th>Ditolak</th>
+                            <th>Tindakan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>G001</td>
+                            <td>Guru A</td>
+                            <td>15</td>
+                            <td>10</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>
+                                <button class="btn small"
+                                    onclick="viewTeacher(
+                                    'Guru A','G001',15,10,3,2)">
+                                    Lihat Butiran
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>G002</td>
+                            <td>Guru B</td>
+                            <td>12</td>
+                            <td>8</td>
+                            <td>2</td>
+                            <td>2</td>
+                            <td>
+                                <button class="btn small"
+                                    onclick="viewTeacher(
+                                    'Guru B','G002',12,8,2,2)">
+                                    Lihat Butiran
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>G003</td>
+                            <td>Guru C</td>
+                            <td>9</td>
+                            <td>6</td>
+                            <td>2</td>
+                            <td>1</td>
+                            <td>
+                                <button class="btn small"
+                                    onclick="viewTeacher(
+                                    'Guru C','G003',9,6,2,1)">
+                                    Lihat Butiran
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- teacher details -->
+        <section class="card" id="teacherDetails"
+            style="display:none;">
+
+            <h3>Butiran Permohonan Guru</h3>
+
+            <div class="notice">
+                <p><strong>Nama Guru:</strong>
+                    <span id="detailName"></span>
+                </p>
+
+                <p><strong>ID Guru:</strong>
+                    <span id="detailId"></span>
+                </p>
+
+                <p><strong>Jumlah Permohonan:</strong>
+                    <span id="detailTotal"></span>
+                </p>
+
+                <p><strong>Permohonan Diluluskan:</strong>
+                    <span id="detailApproved"></span>
+                </p>
+
+                <p><strong>Menunggu Semakan:</strong>
+                    <span id="detailPending"></span>
+                </p>
+
+                <p><strong>Permohonan Ditolak:</strong>
+                    <span id="detailRejected"></span>
+                </p>
+            </div>
+
+            <button class="btn" onclick="closeDetails()">
+                Tutup Butiran
+            </button>
+        </section><br><br>
+
+        <div class="notice">
+            <strong>Makluman:</strong>
+            Halaman ini membolehkan Pentadbir Sekolah melihat
+            maklumat guru serta memantau jumlah dan status
+            permohonan merit yang dihantar oleh setiap guru.
+        </div>
+
+    </main>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+
+<script>
+function searchUsers() {
+    const input = document
+        .getElementById("searchUser")
+        .value.toLowerCase();
+
+    const rows = document.querySelectorAll(
+        "#usersTable tbody tr"
+    );
+
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+
+        row.style.display =
+            text.includes(input) ? "" : "none";
+    });
+}
+
+function viewTeacher(name, id, total, approved, pending, rejected) {
+    document.getElementById("detailName").textContent = name;
+    document.getElementById("detailId").textContent = id;
+    document.getElementById("detailTotal").textContent = total;
+    document.getElementById("detailApproved").textContent = approved;
+    document.getElementById("detailPending").textContent = pending;
+    document.getElementById("detailRejected").textContent = rejected;
+
+    document.getElementById("teacherDetails").style.display = "block";
+
+    document.getElementById("teacherDetails").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function closeDetails() {
+    document.getElementById("teacherDetails").style.display = "none";
+}
+</script>
+
+</body>
+</html>
