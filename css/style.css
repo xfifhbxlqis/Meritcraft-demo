@@ -1,0 +1,472 @@
+
+/* ==========================================
+   MERITCRAFT - MAIN STYLESHEET
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef5ee;
+    color: #222;
+}
+
+/* WRAPPER */
+
+#wrapper,
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+header {
+    background: #2e6b4f;
+    color: #fff;
+    text-align: center;
+    padding: 12px 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #fff;
+}
+
+header .date {
+    margin: 4px 0 10px;
+}
+
+header .user {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+nav a {
+    color: #fff;
+    background: #245640;
+    padding: 6px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+    background: #1b4332;
+}
+
+nav a.active {
+    font-weight: bold;
+}
+
+/* MAIN CONTENT */
+
+main {
+    width: calc(100% - 24px);
+    max-width: 1100px;
+    background: #fff;
+    margin: 20px auto;
+    padding: 20px 28px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+    flex: 1;
+}
+
+h1,
+h2,
+h3 {
+    color: #2e6b4f;
+}
+
+main h1 {
+    margin-top: 0;
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 18px;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    text-align: center;
+}
+
+.welcome h1 {
+    margin-top: 0;
+}
+
+.welcome-box {
+    text-align: center;
+}
+
+.school-logo {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+.welcome-box h2 {
+    margin-top: 5px;
+}
+
+.login-button {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* CARDS */
+
+.card {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.stat {
+    border: 1px solid #aaa;
+    background: #cfe5d2;
+    border-radius: 4px;
+    padding: 10px;
+    text-align: center;
+    margin: 0;
+}
+
+.stat strong {
+    display: block;
+    font-size: 26px;
+    margin: 4px 0;
+}
+
+/* FORM GRID */
+
+.formgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    background: #4caf50;
+    color: #fff;
+    border: 0;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font: bold 14px Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #3d8b40;
+}
+
+.btn.alt,
+.btn.logout {
+    background: #c0392b;
+}
+
+.btn.alt:hover,
+.btn.logout:hover {
+    background: #a93226;
+}
+
+.btn.small {
+    padding: 7px 12px;
+    font-size: 12px;
+    margin: 2px;
+}
+
+/* FORMS */
+
+.field {
+    margin: 14px 0;
+}
+
+.field label {
+    display: block;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #8abf99;
+    border-color: #2e6b4f;
+}
+
+/* TABLES */
+
+.tablewrap {
+    overflow-x: auto;
+    width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    border: 1px solid #aaa;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background: #cfe5d2;
+    white-space: nowrap;
+}
+
+td .btn {
+    padding: 6px 10px;
+    margin: 2px 0;
+}
+
+/* SEARCH AND TOOLS */
+
+.tools {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+.tools input {
+    margin: 0;
+}
+
+/* QUICK LINKS */
+
+.quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+/* NOTICE */
+
+.notice {
+    background: #e8f4fd;
+    border-left: 5px solid #2980b9;
+    padding: 10px 12px;
+    color: #1b4f72;
+    margin: 12px 0;
+}
+
+/* TEXT */
+
+.muted {
+    color: #555;
+    font-size: 14px;
+}
+
+/* STATUS PILL */
+
+.pill {
+    display: inline-block;
+    background: #fff3cd;
+    color: #856404;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pill.approved {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.pill.rejected {
+    background: #f8d7da;
+    color: #842029;
+}
+
+/* CHART BARS */
+
+.bars {
+    height: 145px;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    border-bottom: 1px solid #aaa;
+    padding: 10px;
+}
+
+.bars i {
+    flex: 1;
+    background: #4caf50;
+}
+
+/* DUPLICATE POPUP */
+
+.duplicate-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.duplicate-modal .duplicate-box {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.duplicate-modal .duplicate-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #fff0d6;
+    color: #b87513;
+    font-size: 35px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.duplicate-modal .duplicate-box h2 {
+    color: #267653;
+    margin-bottom: 12px;
+}
+
+.duplicate-modal .duplicate-box p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.duplicate-modal .duplicate-actions {
+    margin-top: 22px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #2e6b4f;
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+
+    main {
+        padding: 16px;
+    }
+
+    .formgrid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .formgrid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        width: calc(100% - 16px);
+        padding: 14px;
+        margin: 12px auto;
+    }
+
+    .tools {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .school-logo {
+        width: 160px;
+        height: 160px;
+    }
+
+}

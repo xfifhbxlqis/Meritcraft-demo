@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ms">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Rekod Merit Diluluskan | MeritCraft</title>
+        <link rel="stylesheet" href="assets/css/style.css">
+    </head>
+    <body>
+        <div id="wrapper">
+            <header>
+                <h1>MERITCRAFT: SK LONDAH</h1>
+                <p class="date" id="today"></p>
+                <nav>
+                    <a href="admin-dashboard.html">Dashboard</a>
+                    <a href="students.html">Murid</a>
+                    <a href="activities.html">Aktiviti</a>
+                    <a href="merit-records.html" class="active">Rekod Merit</a>
+                    <a href="users.html">Pengguna</a>
+                    <a href="reports.html">Laporan</a>
+                    <a href="login.html">Log Keluar</a>
+                </nav>
+                <p class="user">Log masuk sebagai <b id="who">Pentadbir Sekolah</b></p>
+            </header>
+            <main>
+                <div class="head">
+                    <div>
+                        <h1>Rekod Merit Diluluskan</h1>
+                        <p class="muted">Lihat rekod yang diluluskan sahaja.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="tools">
+                        <input placeholder="Cari..." oninput="searchRows(this)">
+                        <button class="btn alt" onclick="demo()">Tapis</button>
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <tr>
+                                <th>Murid</th>
+                                <th>Kelas</th>
+                                <th>Aktiviti</th>
+                                <th>Mata</th>
+                                <th>Tarikh</th>
+                                <th>Status</th>
+                            </tr>
+                            <tr>
+                                <td>Aisyah Ahmad</td>
+                                <td>6 Bestari</td>
+                                <td>Bola jaring</td>
+                                <td>10</td>
+                                <td>12/06/2026</td>
+                                <td>Diluluskan</td>
+                            </tr>
+                            <tr>
+                                <td>Nur Iman</td>
+                                <td>6 Bestari</td>
+                                <td>Unit Beruniform</td>
+                                <td>8</td>
+                                <td>13/06/2026</td>
+                                <td>Diluluskan</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </main>
+            <footer>
+                <p>&copy; 2026 MeritCraft, SK Londah</p>
+            </footer>
+        </div>
+        <script src="assets/js/app.js"></script>
+        <script>
+            try{
+                if(sessionStorage.getItem('role')==='teacher'){
+                    document.querySelector('nav').innerHTML=`
+                        <a href="teacher-dashboard.html">Dashboard</a>
+                        <a href="students.html">Murid</a>
+                        <a href="activities.html">Aktiviti</a>
+                        <a href="submit-merit.html">Hantar Merit</a>
+                        <a href="review-submissions.html">Semakan</a>
+                        <a href="merit-records.html" class="active">Rekod Merit</a>
+                        <a href="login.html">Log Keluar</a>
+                    `;
+                    document.getElementById('who').textContent='Teacher'
+                }
+            }catch(x){
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ms">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Dashboard Guru | MeritCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="wrapper">
+
+    <header>
+        <h1>MERITCRAFT: SK LONDAH</h1>
+        <p class="date" id="today"></p>
+        <nav></nav>
+        <p class="user">Log masuk sebagai <b id="teacher">Guru</b></p>
+    </header>
+
+    <main>
+
+        <div class="head">
+            <div>
+                <h1>Papan Pemuka Guru</h1>
+                <p class="muted">
+                    Ringkasan maklumat murid dan pengurusan permohonan merit anda.
+                </p>
+            </div>
+        </div>
+
+
+        <div class="grid stats">
+
+            <div class="card stat">
+                Jumlah murid
+                <strong>128</strong>
+                <small>Murid di bawah pengurusan</small>
+            </div>
+
+            <div class="card stat">
+                Permohonan bulan ini
+                <strong>24</strong>
+                <small>Rekod dihantar</small>
+            </div>
+
+            <div class="card stat">
+                Menunggu semakan
+                <strong>06</strong>
+                <small>Perlu disemak oleh Admin</small>
+            </div>
+
+            <div class="card stat">
+                Merit diluluskan
+                <strong>86</strong>
+                <small>Rekod yang telah diluluskan</small>
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Permohonan Merit Terkini</h2>
+            <p class="muted">
+                Status permohonan merit yang telah dihantar.
+            </p>
+
+            <div class="tablewrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Murid</th>
+                            <th>Aktiviti</th>
+                            <th>Mata</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Aisyah Ahmad</td>
+                            <td>Bola Jaring</td>
+                            <td>10</td>
+                            <td><span class="pill ok">Diluluskan</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Daniel Hakim</td>
+                            <td>Kelab Sains</td>
+                            <td>5</td>
+                            <td><span class="pill wait">Menunggu</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Adam Firdaus</td>
+                            <td>Pidato</td>
+                            <td>6</td>
+                            <td><span class="pill rejected">Ditolak</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p>
+                <a href="my-submissions.html" class="btn">
+                    Lihat Semua Permohonan
+                </a>
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Pautan Pengurusan</h2>
+            <p class="muted">
+                Akses fungsi utama untuk pengurusan murid dan merit.
+            </p>
+
+            <div class="tools">
+
+                <a href="students.html" class="btn">
+                    Maklumat Murid
+                </a>
+
+                <a href="submit-merit.html" class="btn">
+                    Hantar Merit
+                </a>
+
+                <a href="reports.html" class="btn">
+                    Laporan
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MeritCraft, SK Londah</p>
+    </footer>
+
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
