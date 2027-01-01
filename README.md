@@ -47,12 +47,12 @@ activities and merit records.
 - [x] Create GitHub repository
 - [x] Create project folder structure
 - [x] Create homepage
-- [ ] Create login page
-- [ ] Connect MySQL database
-- [ ] Develop student module
-- [ ] Develop activity module
-- [ ] Develop merit module
-- [ ] Testing
+- [x] Create login page
+- [x] Connect MySQL database
+- [x] Develop student module
+- [x] Develop activity module
+- [x] Develop merit module
+- [x] Testing
 
 ## 6. Meeting Notes
 
